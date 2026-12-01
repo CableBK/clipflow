@@ -13,6 +13,7 @@ export component MainWindow inherits Window {
     callback unpin_clicked(string);
 
     in property <[string]> clipboard_items: [];
+    in property <[string]> pinned_items: [];
 
     VerticalLayout {
         padding: 16px;
