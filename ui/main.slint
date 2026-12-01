@@ -55,6 +55,51 @@ export component MainWindow inherits Window {
         }
 
         Text {
+            text: "Pinned";
+            font-size: 16px;
+            font-weight: 600;
+            color: #202020;
+        }
+
+        if root.pinned_items.length > 0: ListView {
+            for item in root.pinned_items: Rectangle {
+                background: #ffffff;
+                border-radius: 8px;
+                height: 75px;
+
+                HorizontalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+
+                    Text {
+                        text: item;
+                        color: #202020;
+                        font-size: 14px;
+                        vertical-alignment: center;
+                        wrap: word-wrap;
+                    }
+
+                    TouchArea {
+                        clicked => {
+                            root.unpin_clicked(item);
+                        }
+
+                        Text {
+                            text: "📌";
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                TouchArea {
+                    clicked => {
+                        root.clipboard-selected(item);
+                    }
+                }
+            }
+        }
+
+        Text {
             text: "Recent";
             font-size: 16px;
             font-weight: 600;
