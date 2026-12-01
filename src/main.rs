@@ -6,6 +6,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
+struct Entry {
+    text: String,
+    pinned: bool,
+}
+
 fn main() -> Result<(), slint::PlatformError> {
     let app = MainWindow::new()?;
 
