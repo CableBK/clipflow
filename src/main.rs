@@ -123,13 +123,6 @@ fn main() -> Result<(), slint::PlatformError> {
 
             if !history.contains(&text) {
                 history.insert(0, text.clone());
-                /* ChatGPT
-                ทำไมต้อง clone()?
-                - text เป็น String
-                - insert(0, text) ย้าย Ownership ไปให้ history
-                - insert(0, text.clone()) ส่งสำเนาเข้าไปแทน ทำให้ text ต้นฉบับยังใช้งานต่อได้
-                นี่เป็นหลักการ Ownership ของ Rust 
-                                 */
                 history.truncate(50);
             }
         }
