@@ -7,6 +7,7 @@ export component MainWindow inherits Window {
     background: #f3f3f3;
 
     callback search-changed(string);
+    callback clipboard-selected(string);
 
     in property <[string]> clipboard_items: [];
 
@@ -61,6 +62,12 @@ export component MainWindow inherits Window {
                         color: #202020;
                         font-size: 14px;
                         wrap: word-wrap;
+                    }
+                }
+
+                TouchArea {
+                    clicked => {
+                        root.clipboard-selected(item);
                     }
                 }
             }
