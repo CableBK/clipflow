@@ -14,6 +14,7 @@ export component MainWindow inherits Window {
     callback search-changed(string);
     callback clipboard-selected(string);
     callback clear_all_clicked();
+    callback toggle_pin_clicked(string);
 
     in property <[ClipItem]> items: [];
 
