@@ -18,15 +18,14 @@ fn main() -> Result<(), slint::PlatformError> {
     };
 
     let history = Rc::new(RefCell::new(Vec::<String>::new()));
-
+    let pinned_items = Rc::new(RefCell::new(Vec::<String>::new()));
     let search_query = Rc::new(RefCell::new(String::new()));
-
     let last_text = Rc::new(RefCell::new(String::new()));
-
-    let app_weak = app.as_weak();
 
     let history_search = Rc::clone(&history);
     let query_search = Rc::clone(&search_query);
+    
+    let app_weak = app.as_weak();
     let app_search = app.as_weak();
 
     app.on_search_changed(move |query| {
@@ -75,7 +74,6 @@ fn main() -> Result<(), slint::PlatformError> {
     let app_clear = app.as_weak();
 
     app.on_clear_all_clicked(move || {
-
         history_clear.borrow_mut().clear();
 
         query_clear.borrow_mut().clear();
