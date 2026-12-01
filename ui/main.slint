@@ -9,6 +9,8 @@ export component MainWindow inherits Window {
     callback search-changed(string);
     callback clipboard-selected(string);
     callback clear_all_clicked();
+    callback pin_clicked(string);
+    callback unpin_clicked(string);
 
     in property <[string]> clipboard_items: [];
 
@@ -40,6 +42,7 @@ export component MainWindow inherits Window {
         }
 
         LineEdit {
+            height: 40px;
             placeholder-text: "Search clipboard...";
 
             edited(text) => {
