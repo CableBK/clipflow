@@ -83,6 +83,14 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     });
 
+    app.on_pin_clicked(move |text| {
+        println!("Pin: {text}");
+    });
+
+    app.on_unpin_clicked(move |text| {
+        println!("Unpin: {text}");
+    });
+
     let history_timer = Rc::clone(&history);
     let query_timer = Rc::clone(&search_query);
     let last_text_timer = Rc::clone(&last_text);
