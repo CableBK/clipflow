@@ -47,8 +47,6 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     });
 
-    let app_paste = app.as_weak();
-
     app.on_clipboard_selected(move |text| {
         let mut clipboard = match Clipboard::new() {
             Ok(clipboard) => clipboard,
