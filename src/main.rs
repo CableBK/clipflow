@@ -69,6 +69,22 @@ fn main() -> Result<(), slint::PlatformError> {
             *last_text.borrow_mut() = text;
         }
     });
+
+    let history_clear = Rc::clone(&history);
+    let query_clear = Rc::clone(&search_query);
+    let app_clear = app.as_weak();
+
+    app.on_clear_all_clicked(move || {
+
+        history_clear.borrow_mut().clear();
+
+        query_clear.borrow_mut().clear();
+
+        if let Some(app) = app_clear.upgrade() {
+            app.set_clipboard_items(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
+        }
+    });
+
     let history_timer = Rc::clone(&history);
     let query_timer = Rc::clone(&search_query);
     let last_text_timer = Rc::clone(&last_text);

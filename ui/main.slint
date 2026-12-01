@@ -8,6 +8,7 @@ export component MainWindow inherits Window {
 
     callback search-changed(string);
     callback clipboard-selected(string);
+    callback clear_all_clicked();
 
     in property <[string]> clipboard_items: [];
 
@@ -25,10 +26,16 @@ export component MainWindow inherits Window {
                 color: #202020;
             }
 
-            Text {
-                text: "Clear all";
-                color: #2563eb;
-                vertical-alignment: center;
+            TouchArea {
+                clicked => {
+                    root.clear_all_clicked();
+                }
+
+                Text {
+                    text: "Clear all";
+                    color: #2563eb;
+                    vertical-alignment: center;
+                }
             }
         }
 
