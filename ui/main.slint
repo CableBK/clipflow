@@ -1,5 +1,10 @@
 import { LineEdit, ListView } from "std-widgets.slint";
 
+export struct ClipItem {
+    text: string,
+    pinned: bool,
+}
+
 export component MainWindow inherits Window {
     title: "ClipFlow";
     width: 380px;
@@ -136,7 +141,7 @@ export component MainWindow inherits Window {
                         }
                     }
 
-            Text {
+                    Text {
                         text: item;
                         color: #202020;
                         font-size: 14px;
@@ -144,7 +149,7 @@ export component MainWindow inherits Window {
                         vertical-stretch: 1;
                     }
 
-            HorizontalLayout {
+                    HorizontalLayout {
                         alignment: end;
 
                         TouchArea {
