@@ -19,6 +19,7 @@ export component MainWindow inherits Window {
         spacing: 12px;
 
         HorizontalLayout {
+            height: 32px;
             alignment: space-between;
 
             Text {
@@ -29,6 +30,8 @@ export component MainWindow inherits Window {
             }
 
             TouchArea {
+                width: 60px;
+
                 clicked => {
                     root.clear_all_clicked();
                 }
