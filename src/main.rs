@@ -2,6 +2,8 @@ slint::include_modules!();
 
 use arboard::Clipboard;
 use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel};
+use std::cell::RefCell;
+use std::rc::Rc;
 use std::time::Duration;
 
 fn main() -> Result<(), slint::PlatformError> {
@@ -15,30 +17,55 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     };
 
-    let history = std::rc::Rc::new(std::cell::RefCell::new(Vec::<String>::new()));
+    let history = Rc::new(RefCell::new(Vec::<String>::new()));
 
-    let last_text = std::rc::Rc::new(std::cell::RefCell::new(String::new()));
+    let search_query = Rc::new(RefCell::new(String::new()));
+
+    let last_text = Rc::new(RefCell::new(String::new()));
 
     let app_weak = app.as_weak();
 
+    let history_search = Rc::clone(&history);
+    let query_search = Rc::clone(&search_query);
+    let app_search = app.as_weak();
+
+    app.on_search_changed(move |query| {
+        *query_search.borrow_mut() = query.to_string();
+
+        let query = query_search.borrow().to_lowercase();
+        let history = history_search.borrow();
+
+        let items = history
+            .iter()
+            .filter(|item| item.to_lowercase().contains(&query))
+            .cloned()
+            .map(SharedString::from)
+            .collect::<Vec<_>>();
+
+        if let Some(app) = app_search.upgrade() {
+            app.set_clipboard_items(ModelRc::new(VecModel::from(items)));
+        }
+    });
+
+    let history_timer = Rc::clone(&history);
+    let query_timer = Rc::clone(&search_query);
+    let last_text_timer = Rc::clone(&last_text);
+
     let timer = Timer::default();
 
-    let history_clone = history.clone();
-    let last_text_clone = last_text.clone();
-
-    timer.start(TimerMode::Repeated, Duration::from_secs(1), move || {
+    timer.start(TimerMode::Repeated, Duration::from_millis(500), move || {
         let text = match clipboard.get_text() {
             Ok(text) if !text.trim().is_empty() => text,
             _ => return,
         };
 
-        if *last_text_clone.borrow() == text {
+        if *last_text_timer.borrow() == text {
             return;
         }
 
-        *last_text_clone.borrow_mut() = text.clone();
+        *last_text_timer.borrow_mut() = text.clone();
 
-        let mut history = history_clone.borrow_mut();
+        let mut history = history_timer.borrow_mut();
 
         history.retain(|item| item != &text);
 
@@ -46,8 +73,12 @@ fn main() -> Result<(), slint::PlatformError> {
 
         history.truncate(50);
 
+        let query = query_timer.borrow().to_lowercase();
+
+        // Search
         let items = history
             .iter()
+            .filter(|item| item.to_lowercase().contains(&query))
             .cloned()
             .map(SharedString::from)
             .collect::<Vec<_>>();
