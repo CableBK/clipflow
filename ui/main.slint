@@ -109,13 +109,11 @@ export component MainWindow inherits Window {
                             width: 30px;
                             height: 28px;
 
-                            clicked => {
-                                root.pin_clicked(item);
-                            }
+                            clicked => { root.toggle_pin_clicked(item.text); }
 
                             Text {
-                                text: "📌";
-                                color: #9ca3af;
+                                text: "●";
+                                color: item.pinned ? #2563eb : #9ca3af;
                                 horizontal-alignment: center;
                                 vertical-alignment: center;
                             }
