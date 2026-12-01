@@ -84,10 +84,16 @@ fn main() -> Result<(), slint::PlatformError> {
     });
 
     app.on_pin_clicked(move |text| {
+        if let Some(app) = app_pin.upgrade() {
+            app.set_pinned_items(to_model(&pinned_pin.borrow()));
+        }
         println!("Pin: {text}");
     });
 
     app.on_unpin_clicked(move |text| {
+        if let Some(app) = app_unpin.upgrade() {
+            app.set_pinned_items(to_model(&pinned_unpin.borrow()));
+        }
         println!("Unpin: {text}");
     });
 
