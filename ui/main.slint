@@ -110,38 +110,58 @@ export component MainWindow inherits Window {
             for item in root.clipboard_items: Rectangle {
                 background: #ffffff;
                 border-radius: 8px;
-                height: 75px;
+                height: 90px;
 
-                HorizontalLayout {
-                    padding: 12px;
-                    spacing: 8px;
+                VerticalLayout {
+                    padding: 10px;
+                    spacing: 4px;
 
-                    Text {
+                    HorizontalLayout {
+                        alignment: end;
+
+                        TouchArea {
+                            width: 28px;
+                            height: 24px;
+
+                            clicked => {
+                        // เตรียมไว้ทำเมนู
+                    }
+
+                            Text {
+                                text: "•••";
+                                color: #888888;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+
+            Text {
                         text: item;
                         color: #202020;
                         font-size: 14px;
-                        vertical-alignment: center;
                         wrap: word-wrap;
+                        vertical-stretch: 1;
                     }
 
-                    TouchArea {
-                        width: 30px;
+            HorizontalLayout {
+                        alignment: end;
 
-                        clicked => {
-                            root.pin_clicked(item);
+                        TouchArea {
+                            width: 30px;
+                            height: 28px;
+
+                            clicked => {
+                                root.pin_clicked(item);
+                            }
+
+                            Text {
+                                text: "📌";
+                                color: #9ca3af;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
                         }
-
-                        Text {
-                            text: "📌";
-                            vertical-alignment: center;
-                            horizontal-alignment: center;
-                        }
-                    }
-                }
-
-                TouchArea {
-                    clicked => {
-                        root.clipboard-selected(item);
                     }
                 }
             }
