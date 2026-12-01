@@ -88,21 +88,50 @@ fn main() -> Result<(), slint::PlatformError> {
     let app_pin = app.as_weak();
 
     app.on_pin_clicked(move |text| {
+        let text = text.to_string();
+
+        {
+            let mut pinned = pinned_pin.borrow_mut();
+
+            if pinned.contains(&text) {
+                return;
+            }
+
+            pinned.insert(0, text.clone());
+        }
+
+        history_pin.borrow_mut().retain(|item| item != &text);
+
         if let Some(app) = app_pin.upgrade() {
             app.set_pinned_items(to_model(&pinned_pin.borrow()));
         }
-        println!("Pin: {text}");
+
+        println!("Pinned: {text}");
     });
 
     let pinned_unpin = Rc::clone(&pinned_items);
     let history_unpin = Rc::clone(&history);
     let app_unpin = app.as_weak();
-    
+
     app.on_unpin_clicked(move |text| {
+        let text = text.to_string();
+
+        pinned_unpin.borrow_mut().retain(|item| item != &text);
+
+        {
+            let mut history = history_unpin.borrow_mut();
+
+            if !history.contains(&text) {
+                history.insert(0, text);
+                history.truncate(50);
+            }
+        }
+
         if let Some(app) = app_unpin.upgrade() {
             app.set_pinned_items(to_model(&pinned_unpin.borrow()));
         }
-        println!("Unpin: {text}");
+
+        println!("Unpinned: {text}");
     });
 
     let history_timer = Rc::clone(&history);
