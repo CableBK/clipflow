@@ -47,23 +47,28 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     });
 
-    app.on_clipboard_selected(move |text| {
-        let mut clipboard = match Clipboard::new() {
-            Ok(clipboard) => clipboard,
-            Err(error) => {
-                eprintln!("Clipboard initialization failed: {error}");
+    app.on_clipboard_selected({
+        let last_text = Rc::clone(&last_text);
+
+        move |text| {
+            let mut clipboard = match Clipboard::new() {
+                Ok(clipboard) => clipboard,
+                Err(error) => {
+                    eprintln!("Clipboard initialization failed: {error}");
+                    return;
+                }
+            };
+
+            let text = text.to_string();
+
+            if let Err(error) = clipboard.set_text(text.clone()) {
+                eprintln!("Clipboard write failed: {error}");
                 return;
             }
-        };
 
-        if let Err(error) = clipboard.set_text(text.to_string()) {
-            eprintln!("Clipboard write failed: {error}");
-            return;
+            *last_text.borrow_mut() = text;
         }
-
-        println!("Clipboard selected successfully");
     });
-
     let history_timer = Rc::clone(&history);
     let query_timer = Rc::clone(&search_query);
     let last_text_timer = Rc::clone(&last_text);
