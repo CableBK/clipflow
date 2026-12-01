@@ -24,7 +24,7 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let history_search = Rc::clone(&history);
     let query_search = Rc::clone(&search_query);
-    
+
     let app_weak = app.as_weak();
     let app_search = app.as_weak();
 
@@ -125,6 +125,16 @@ fn main() -> Result<(), slint::PlatformError> {
             app.set_clipboard_items(ModelRc::new(VecModel::from(items)));
         }
     });
+
+    fn to_model(items: &[String]) -> ModelRc<SharedString> {
+        ModelRc::new(VecModel::from(
+            items
+                .iter()
+                .cloned()
+                .map(SharedString::from)
+                .collect::<Vec<_>>(),
+        ))
+    }
 
     app.run()
 }
