@@ -22,8 +22,7 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     };
 
-    let history = Rc::new(RefCell::new(Vec::<String>::new()));
-    let pinned_items = Rc::new(RefCell::new(Vec::<String>::new()));
+    let entries = Rc::new(RefCell::new(Vec::<Entry>::new()));
     let search_query = Rc::new(RefCell::new(String::new()));
     let last_text = Rc::new(RefCell::new(String::new()));
 
